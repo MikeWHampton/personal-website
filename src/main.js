@@ -49,8 +49,10 @@ if(still){show(GO-.1,SUV);pause.hidden=true}
 else{let t=TRUCK,n=0,last=0,paused=false,onscreen=true;
 const tick=now=>{if(!paused&&onscreen){t+=Math.min((now-last)/1e3,.1);if(t>LOOP){t-=LOOP;n=(n+1)%rounds.length}show(t,rounds[n])}last=now;requestAnimationFrame(tick)};
 new IntersectionObserver(e=>onscreen=e[0].isIntersecting).observe($('#scene'));
-pause.onclick=()=>{paused=!paused;pause.setAttribute('aria-label',paused?'Play animation':'Pause animation');pause.querySelector('path').setAttribute('d',paused?'M6 3.5l11 6.500-11 6.500z':'M5 4h3.500v12H5zM11.500 4H15v12h-3.500z')};
+pause.onclick=()=>{paused=!paused;document.body.classList.toggle('hold',paused);pause.setAttribute('aria-label',paused?'Play animation':'Pause animation');pause.querySelector('path').setAttribute('d',paused?'M6 3.5l11 6.500-11 6.500z':'M5 4h3.500v12H5zM11.500 4H15v12h-3.500z')};
 show(t,SUV);requestAnimationFrame(tick)}
+// Project drawings only move while their card is on screen
+const cards=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('off',!e.isIntersecting)));document.querySelectorAll('.card').forEach(c=>cards.observe(c));
 rail($('#wr'),$('#wp'),$('#wn'));rail($('#pr'),$('#pp'),$('#pn'));
 // The career car stays put while the road scrolls under it, so its wheels turn with the distance covered
 const road=$('#pr'),spokes=document.querySelectorAll('.car .spokes');

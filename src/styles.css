@@ -16,7 +16,14 @@ section{padding:clamp(64px,9vw,120px) max(5vw,20px)}
 .head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
 :focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 .spin{animation:s 12s linear infinite}@keyframes s{to{transform:rotate(360deg)}}.lap{animation:l 9s linear infinite}@keyframes l{to{offset-distance:100%}}
-@media(prefers-reduced-motion:reduce){.spin,.lap{animation:none}html{scroll-behavior:auto}}
+.gust{stroke-dasharray:0 100;animation:gust 5.500s ease-in-out infinite}@keyframes gust{0%{stroke-dasharray:0 100;stroke-dashoffset:0}35%{stroke-dasharray:26 100}70%,100%{stroke-dasharray:0 100;stroke-dashoffset:-100}}
+.ring{transform-origin:200px 150px;animation:ring 1.800s ease-in-out infinite alternate}@keyframes ring{to{transform:scale(1.07)}}.wavy{animation:wavy 1.200s linear infinite}@keyframes wavy{to{transform:translateX(36px)}}
+.level,.knob{animation:level 3s ease-in-out infinite alternate}.knob{animation-name:knob}@keyframes level{to{transform:scaleY(var(--s))}}@keyframes knob{to{transform:translateY(var(--d))}}
+.lane{transform-origin:200px 112px;animation:lane 2.200s cubic-bezier(.7,0,1,.6) infinite}@keyframes lane{from{transform:scale(.08)}to{transform:scale(1.350)}}
+.lock{transform-origin:25px 24px;animation:lock 4.500s ease-out infinite backwards}@keyframes lock{0%{opacity:0;transform:scale(1.500)}9%,88%{opacity:1;transform:none}96%,100%{opacity:0;transform:none}}
+.roll{animation:roll .7s linear infinite}@keyframes roll{to{stroke-dashoffset:46}}.signal{animation:signal .8s linear infinite}@keyframes signal{to{stroke-dashoffset:12}}.ease{animation:ease 2.600s ease-in-out infinite alternate}@keyframes ease{to{transform:translateX(var(--e))}}
+.card.off *,.hold .card *{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.card svg *{animation:none!important}.gust{stroke-dasharray:none}html{scroll-behavior:auto}}
 :root{--ink:#1d2b3a;--soft:#51606e;--focus:#e4553f}
 body{font:17px/1.6 Figtree,system-ui,sans-serif}h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:500;line-height:1.06;letter-spacing:-.015em;text-wrap:balance}
 h1{font-size:clamp(44px,6.4vw,84px)}h2{font-size:clamp(34px,4.4vw,56px)}
