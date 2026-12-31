@@ -52,4 +52,7 @@ new IntersectionObserver(e=>onscreen=e[0].isIntersecting).observe($('#scene'));
 pause.onclick=()=>{paused=!paused;pause.setAttribute('aria-label',paused?'Play animation':'Pause animation');pause.querySelector('path').setAttribute('d',paused?'M6 3.5l11 6.500-11 6.500z':'M5 4h3.500v12H5zM11.500 4H15v12h-3.500z')};
 show(t,SUV);requestAnimationFrame(tick)}
 rail($('#wr'),$('#wp'),$('#wn'));rail($('#pr'),$('#pp'),$('#pn'));
+// The career car stays put while the road scrolls under it, so its wheels turn with the distance covered
+const road=$('#pr'),spokes=document.querySelectorAll('.car .spokes');
+road.addEventListener('scroll',()=>spokes.forEach(w=>w.setAttribute('transform',`rotate(${road.scrollLeft/8.7*57.3%360})`)));
 }
