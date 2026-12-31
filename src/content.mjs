@@ -14,7 +14,7 @@ export const projects=[
 ['flow','Traffic that wastes less energy','21%','less energy used','Connected cars can smooth out stop-and-go driving. Our three-person team designed a controller that saved energy and kept the whole line of cars stable.','MATLAB, global optimization','ConnectedVehicleProject'],
 ['race','The fastest lap in class','138.5 s','around Circuit of the Americas','My team programmed a simulated car to plan its own racing line and drive the full track by itself.','Trajectory optimization, MATLAB']];
 export const jobs=[
-['2026','Ford: Lead Feature Owner for Software Releases','Added the lead role for software releases, alongside owning Pre-Collision Assist.'],
+['2026 to now','Ford: Lead Feature Owner for Software Releases','Added the lead role for software releases, alongside owning Pre-Collision Assist.'],
 ['2023 to now','Ford: Pre-Collision Assist Feature Owner for vehicle targets','Warning drivers and braking for the vehicles ahead of them.'],
 ['2020 to 2023','Ford: Pre-Collision Assist Feature Owner for VRU targets','Three years protecting vulnerable road users: pedestrians and cyclists.'],
 ['2020','University of Michigan','M.S. Mechanical Engineering, 4.0 GPA.'],
