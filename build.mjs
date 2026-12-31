@@ -2,11 +2,11 @@
 // Set CONTACT_EMAIL to show an email button.
 import {readFileSync as read,writeFileSync as write,cpSync,rmSync,existsSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {projects,jobs,more,art,palettes,scene} from './src/content.mjs';
+import {projects,jobs,more,art,palettes,scene,roadtruck} from './src/content.mjs';
 rmSync('dist',{recursive:true,force:true});cpSync('src','dist',{recursive:true});rmSync('dist/content.mjs');
 if(existsSync('public'))cpSync('public','dist',{recursive:true});
 const contact=process.env.CONTACT_EMAIL;
-const parts={scene,
+const parts={scene,roadtruck,
 email:contact?`<a class="btn" href="mailto:${contact}">${contact}</a>`:'',
 emailtext:contact?`<a href="mailto:${contact}">${contact}</a> · `:'',
 projects:projects.map(([k,title,big,label,text,tools,repo])=>`<article class="card"><svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid ${k=='race'?'meet':'slice'}" aria-hidden="true">${art[k](palettes[k])}</svg><div><h3>${title}</h3><b>${big}</b><span>${label}</span><p>${text}</p>${repo?`<a class="code" href="https://github.com/MikeWHampton/${repo}">See the code<span class="vh"> for ${title}</span></a>`:''}<small>${tools}</small></div></article>`).join('\n'),

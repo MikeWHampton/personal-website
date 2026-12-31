@@ -10,7 +10,7 @@ const upd=()=>{prev.disabled=el.scrollLeft<4;next.disabled=el.scrollLeft>el.scro
 document.querySelectorAll('.menu a').forEach(a=>a.addEventListener('click',()=>$('.menu').open=false));
 addEventListener('keydown',e=>{if(e.key=='Escape')$('.menu').open=false});
 let left=0;// left edge of the visible scene; phones show a narrower slice of the road
-const fit=new ResizeObserver(()=>{const w=$('#scene').clientWidth,k=585*w/350;left=w<800?682-k/2:Math.max(0,720-230*w/$('#scene').clientHeight);$('#scene').setAttribute('viewBox',w<800?`${left} -107 ${k} 585`:'0 0 1440 460')});fit.observe($('#scene'));
+const fit=new ResizeObserver(()=>{const w=$('#scene').clientWidth,k=585*w/350;left=w<800?745-k/2:Math.max(0,720-230*w/$('#scene').clientHeight);$('#scene').setAttribute('viewBox',w<800?`${left} -107 ${k} 585`:'0 0 1440 460')});fit.observe($('#scene'));
 // The road scene loops: something is in the way, the truck senses it, warns the driver, brakes, then drives on.
 // Rounds alternate between a stopped SUV and a pedestrian or cyclist crossing.
 // Positions are in drawing units and times in seconds. K is the truck's size next to the SUV.
@@ -56,5 +56,5 @@ const cards=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle
 rail($('#wr'),$('#wp'),$('#wn'));rail($('#pr'),$('#pp'),$('#pn'));
 // The career car stays put while the road scrolls under it, so its wheels turn with the distance covered
 const road=$('#pr'),spokes=document.querySelectorAll('.car .spokes');
-road.addEventListener('scroll',()=>spokes.forEach(w=>w.setAttribute('transform',`rotate(${road.scrollLeft/8.7*57.3%360})`)));
+road.addEventListener('scroll',()=>spokes.forEach(w=>w.setAttribute('transform',`rotate(${road.scrollLeft/9*57.3%360})`)));
 }
